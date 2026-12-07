@@ -13,6 +13,8 @@ class EdgeClinicalScribe:
     """
 
     def __init__(self, model_identifier: str = "google/gemma-2-2b-it"):
+        # Golden Master Dec 2026: prefer MedGemma 2 E4B when HF access is granted
+        # (see MEDGEMMA2_UPGRADE.md). Default remains Gemma 2 2B-IT for offline demos.
         self.model_identifier = model_identifier
         self.tokenizer = None
         self.language_model = None
@@ -46,8 +48,9 @@ class EdgeClinicalScribe:
         to a deterministic SOAP structure.
         """
         return (
-            "You are an expert clinical scribe. Your task is to process the following "
-            "medical transcription and generate a highly structured SOAP note.\n\n"
+            "You are a clinician-facing draft scribe — NOT a diagnostic system. "
+            "Process the transcription into a SOAP draft for human review only. "
+            "Never claim a diagnosis, never invent findings, never use entertainment/TV sources.\n\n"
             "Format your output EXACTLY with these headers:\n"
             "SUBJECTIVE:\n[Insert text]\n\n"
             "OBJECTIVE:\n[Insert text]\n\n"
